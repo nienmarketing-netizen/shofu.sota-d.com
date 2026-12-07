@@ -452,12 +452,45 @@ export const Section4EvidenceEditor: React.FC<Section4EvidenceEditorProps> = ({
                 <span className="text-[10px] font-mono text-slate-400 font-bold uppercase block mb-0.5">Xem trước mô tả Vấn đề:</span>
                 <div dangerouslySetInnerHTML={{ __html: usp4.problemDescription || '<span class="text-slate-400 italic">Chưa nhập mô tả...</span>' }} />
               </div>
-              <input
-                type="text"
-                value={usp4.problemImage}
-                onChange={(e) => setUsp4({ ...usp4, problemImage: e.target.value })}
-                className="w-full px-3 py-1.5 rounded-lg border border-red-200 text-xs font-mono outline-none"
-              />
+              <div className="p-3 rounded-lg bg-white border border-red-200 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <div className="w-20 h-20 bg-slate-50 rounded-lg border border-red-100 p-1 shrink-0 overflow-hidden flex items-center justify-center">
+                  {usp4.problemImage ? (
+                    <img src={usp4.problemImage} alt="Vấn đề Automix" className="w-full h-full object-contain" />
+                  ) : (
+                    <span className="text-[10px] text-slate-400 text-center">Chưa có ảnh</span>
+                  )}
+                </div>
+                <div className="flex-1 w-full space-y-2">
+                  <label className="block text-[10px] font-bold text-red-600 uppercase tracking-wider">
+                    Ảnh minh họa vấn đề Automix
+                  </label>
+                  <input
+                    type="text"
+                    value={usp4.problemImage}
+                    onChange={(e) => setUsp4({ ...usp4, problemImage: e.target.value })}
+                    placeholder="/images/voi-tron-automix-lang-phi-vat-lieu.webp"
+                    className="w-full px-3 py-1.5 rounded-lg border border-red-200 text-xs font-mono outline-none"
+                  />
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer shadow-sm transition-colors">
+                    <Upload className="w-3.5 h-3.5 text-red-600" />
+                    <span>
+                      {isUploadingImage && uploadingTarget === 'usp4-problem'
+                        ? 'Đang tải ảnh...'
+                        : 'Upload ảnh minh họa'}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      disabled={isUploadingImage}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) onUploadImage(f, 'usp4-problem', (url) => setUsp4({ ...usp4, problemImage: url }));
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
             </div>
 
             {/* Cột Phải: Giải pháp BeautiLink SA */}
@@ -480,12 +513,45 @@ export const Section4EvidenceEditor: React.FC<Section4EvidenceEditorProps> = ({
                 <span className="text-[10px] font-mono text-slate-400 font-bold uppercase block mb-0.5">Xem trước mô tả Giải pháp:</span>
                 <div dangerouslySetInnerHTML={{ __html: usp4.solutionDescription || '<span class="text-slate-400 italic">Chưa nhập mô tả...</span>' }} />
               </div>
-              <input
-                type="text"
-                value={usp4.solutionImage}
-                onChange={(e) => setUsp4({ ...usp4, solutionImage: e.target.value })}
-                className="w-full px-3 py-1.5 rounded-lg border border-blue-200 text-xs font-mono outline-none"
-              />
+              <div className="p-3 rounded-lg bg-white border border-blue-200 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <div className="w-20 h-20 bg-slate-50 rounded-lg border border-blue-100 p-1 shrink-0 overflow-hidden flex items-center justify-center">
+                  {usp4.solutionImage ? (
+                    <img src={usp4.solutionImage} alt="Giải pháp BeautiLink SA" className="w-full h-full object-contain" />
+                  ) : (
+                    <span className="text-[10px] text-slate-400 text-center">Chưa có ảnh</span>
+                  )}
+                </div>
+                <div className="flex-1 w-full space-y-2">
+                  <label className="block text-[10px] font-bold text-[#00ADEF] uppercase tracking-wider">
+                    Ảnh minh họa giải pháp BeautiLink SA
+                  </label>
+                  <input
+                    type="text"
+                    value={usp4.solutionImage}
+                    onChange={(e) => setUsp4({ ...usp4, solutionImage: e.target.value })}
+                    placeholder="/images/tiet-kiem-800tr-voi-beautilink-SA.webp"
+                    className="w-full px-3 py-1.5 rounded-lg border border-blue-200 text-xs font-mono outline-none"
+                  />
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 hover:bg-blue-100 text-sky-700 text-xs font-bold cursor-pointer shadow-sm transition-colors">
+                    <Upload className="w-3.5 h-3.5 text-[#00ADEF]" />
+                    <span>
+                      {isUploadingImage && uploadingTarget === 'usp4-solution'
+                        ? 'Đang tải ảnh...'
+                        : 'Upload ảnh minh họa'}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      disabled={isUploadingImage}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) onUploadImage(f, 'usp4-solution', (url) => setUsp4({ ...usp4, solutionImage: url }));
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
             </div>
           </div>
         </div>
