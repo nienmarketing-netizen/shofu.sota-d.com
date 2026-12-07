@@ -54,6 +54,8 @@ interface Section6OfferEditorProps {
   setOfferGiftBox: React.Dispatch<React.SetStateAction<BoxConfig>>;
 
   // Commitments
+  commitmentsTitle: string;
+  setCommitmentsTitle: React.Dispatch<React.SetStateAction<string>>;
   commitments: CommitmentItem[];
   setCommitments: React.Dispatch<React.SetStateAction<CommitmentItem[]>>;
 
@@ -97,6 +99,8 @@ export const Section6OfferEditor: React.FC<Section6OfferEditorProps> = ({
   setOfferCoreBox,
   offerGiftBox,
   setOfferGiftBox,
+  commitmentsTitle,
+  setCommitmentsTitle,
   commitments,
   setCommitments,
   offerCtaText,
@@ -577,7 +581,7 @@ export const Section6OfferEditor: React.FC<Section6OfferEditorProps> = ({
           <div>
             <h3 className="font-heading font-extrabold text-lg text-slate-900 flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-emerald-600" />
-              Cam kết lâm sàng bảo vệ quyền lợi phòng khám
+              <span dangerouslySetInnerHTML={{ __html: commitmentsTitle || 'Cam kết lâm sàng bảo vệ quyền lợi phòng khám' }} />
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
               Dùng thử an tâm 30 ngày, bảo hiểm thói quen, minh bạch chất lượng 90 ngày
@@ -591,6 +595,19 @@ export const Section6OfferEditor: React.FC<Section6OfferEditorProps> = ({
             <Plus className="w-3.5 h-3.5" />
             <span>Thêm cam kết</span>
           </button>
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase">
+            Tiêu đề khối cam kết (Hỗ trợ HTML)
+          </label>
+          <input
+            type="text"
+            value={commitmentsTitle}
+            onChange={(e) => setCommitmentsTitle(e.target.value)}
+            placeholder="Cam kết lâm sàng bảo vệ quyền lợi phòng khám"
+            className="w-full text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-emerald-600 focus:bg-white transition-colors"
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -738,20 +755,26 @@ export const Section6OfferEditor: React.FC<Section6OfferEditorProps> = ({
           </div>
 
           {/* Commitments Live Preview */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 relative z-10">
-            {commitments.map((c, idx) => (
-              <div key={idx} className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
-                <div className="flex items-center gap-2 mb-2">
-                  <ShieldCheck className="w-4 h-4 text-amber-300 shrink-0" />
-                  <h5 className="font-heading font-bold text-xs sm:text-sm text-white">
-                    {c.title}
-                  </h5>
+          <div className="space-y-4 relative z-10 pt-4 border-t border-white/15">
+            <h3
+              className="font-heading font-extrabold text-lg sm:text-2xl text-white text-center"
+              dangerouslySetInnerHTML={{ __html: commitmentsTitle || 'Cam kết lâm sàng bảo vệ quyền lợi phòng khám' }}
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {commitments.map((c, idx) => (
+                <div key={idx} className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                  <div className="flex items-center gap-2 mb-2">
+                    <ShieldCheck className="w-4 h-4 text-amber-300 shrink-0" />
+                    <h5 className="font-heading font-bold text-xs sm:text-sm text-white">
+                      {c.title}
+                    </h5>
+                  </div>
+                  <p className="text-[11px] text-white/80 leading-relaxed">
+                    {c.desc}
+                  </p>
                 </div>
-                <p className="text-[11px] text-white/80 leading-relaxed">
-                  {c.desc}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
           {/* CTA Button Live */}

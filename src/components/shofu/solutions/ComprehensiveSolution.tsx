@@ -890,10 +890,17 @@ export const ComprehensiveSolution: React.FC<{ overrideContent?: ComprehensiveSo
           {offer.commitments && offer.commitments.length > 0 && (
             <div className="mt-16 border-t border-white/20 pt-16">
               <div className="w-full text-center">
-                <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-10 leading-snug sm:leading-tight">
-                  <span className="block sm:inline">Cam kết <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-200 drop-shadow-sm">bảo vệ 3 lớp</span></span>{' '}
-                  <span className="block sm:inline">từ <span className="text-amber-400 drop-shadow-sm">Sota-D</span></span>
-                </h2>
+                {offer.commitmentsTitle ? (
+                  <h2
+                    className="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-10 leading-snug sm:leading-tight"
+                    dangerouslySetInnerHTML={{ __html: offer.commitmentsTitle }}
+                  />
+                ) : (
+                  <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-10 leading-snug sm:leading-tight">
+                    <span className="block sm:inline">Cam kết <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-200 drop-shadow-sm">bảo vệ 3 lớp</span></span>{' '}
+                    <span className="block sm:inline">từ <span className="text-amber-400 drop-shadow-sm">Sota-D</span></span>
+                  </h2>
+                )}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 text-left">
                   {offer.commitments.map((com, idx) => {
                     const comIcons = [

@@ -154,20 +154,6 @@ export const Section2PainPointsEditor: React.FC<Section2PainPointsEditorProps> =
         </button>
       </div>
 
-      {/* 1. Badge Section 2 */}
-      <div className="space-y-2">
-        <label className="block text-xs font-mono font-bold text-slate-700 uppercase tracking-wider">
-          1. Huy hiệu Badge Section 2
-        </label>
-        <input
-          type="text"
-          value={painBadge}
-          onChange={(e) => setPainBadge(e.target.value)}
-          placeholder="Điểm mù lâm sàng"
-          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:bg-white focus:border-[#8C2828] focus:ring-2 focus:ring-[#8C2828]/10 transition-all font-medium"
-        />
-      </div>
-
       {/* 2. Tiêu đề H2 Section 2 với Toolbar HTML */}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -195,10 +181,10 @@ export const Section2PainPointsEditor: React.FC<Section2PainPointsEditorProps> =
             <button
               type="button"
               onClick={() => applyFormat('red', setPainHeadline, 'pain-headline-input')}
-              title="Tô màu đỏ Shofu (#8C2828)"
+              title="Tô màu đỏ (#8C2828)"
               className="px-2 py-0.5 rounded bg-red-50 hover:bg-red-100 text-[#8C2828] font-bold border border-red-200 text-xs"
             >
-              Đỏ Shofu
+              Đỏ
             </button>
             <button
               type="button"
@@ -206,7 +192,7 @@ export const Section2PainPointsEditor: React.FC<Section2PainPointsEditorProps> =
               title="Tô màu xanh Shofu"
               className="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-[#00ADEF] font-bold border border-sky-200 text-xs"
             >
-              Xanh
+              Xanh Shofu
             </button>
             <button
               type="button"

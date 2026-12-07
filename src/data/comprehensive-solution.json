@@ -62,6 +62,12 @@
         "number": "3",
         "title": "\"Nỗi sợ 7h tối\": Dọn xi măng kẽ tứa máu",
         "description": "Căn nguyên: Xi măng Resin đông cứng cơ học quá nhanh hoặc bết dính, cạo mỏi tay làm rách nướu, tổn thương màng nha chu và gây ám ảnh viền dán hôi miệng."
+      },
+      {
+        "id": "pain-4",
+        "number": "4",
+        "title": "\"Thể tích chết\" & chảy máu dòng tiền vật tư",
+        "description": "Căn nguyên: Các vòi trộn Automix tiêu chuẩn kẹt lại từ 0.25g - 0.44g xi măng đắt tiền sau mỗi lần bơm, làm bốc hơi 30-40% lợi nhuận phòng khám mà Chủ nha khoa không hề biết."
       }
     ],
     "calloutText": "Bác sĩ không thao tác sai, nhưng chính việc dùng các vật liệu thụ động truyền thống đã vô tình biến các ca phục hình thành \"quả bom nổ chậm\"",
@@ -97,6 +103,12 @@
         "ionName": "BO₃³⁻",
         "title": "Kháng Biofilm",
         "description": "Có thể làm giảm khả năng bám dính của S. mutans, góp phần hạn chế hình thành màng sinh học."
+      },
+      {
+        "id": "ion-4",
+        "ionName": "Al³⁺",
+        "title": "Trung hòa Axit",
+        "description": "Trung hòa axit chủ động, kiềm hóa môi trường khi pH tụt dưới 5.5."
       }
     ],
     "ctaText": "Nâng cấp vật liệu sinh học S-PRG",
@@ -108,7 +120,7 @@
     "ctaResourceTitle": ""
   },
   "coreProducts": {
-    "headline": "<span class=\"text-[#8C2828] font-bold\">Hệ sinh thái 5 vũ khí cốt lõi</span>",
+    "headline": "Hệ sinh thái 5 vũ khí cốt lõi",
     "intro": "Combo Giải Pháp Toàn Diện bao bọc trọn vẹn nhu cầu lâm sàng hàng ngày tại phòng khám:",
     "products": [
       {
@@ -337,6 +349,7 @@
     },
     "originalPrice": "13.735.000đ",
     "salePrice": "5.450.000đ",
+    "commitmentsTitle": "Cam kết lâm sàng bảo vệ quyền lợi phòng khám",
     "commitments": [
       {
         "title": "Dùng thử an tâm (30 ngày)",
@@ -396,6 +409,11 @@
         "id": "faq-7",
         "q": "Hạt độn sinh học S-PRG giải phóng 6 loại ion có bị \"cạn kiệt\" theo thời gian không? Khả năng chống sâu răng tái phát được chứng minh ra sao?",
         "a": "Hoàn toàn không bị cạn kiệt. Hạt độn S-PRG hoạt động như một bình ắc quy sinh học 24/7, tự nạp lại ion khi chải răng với kem đánh răng chứa Fluoride (Release & Recharge). Nghiên cứu lâm sàng 13 năm từ JADA (ĐH Florida) ghi nhận 96% phục hình sạch bóng sâu răng thứ phát."
+      },
+      {
+        "id": "faq-8",
+        "q": "Việc dọn xi măng kẽ răng dư và bài toán chi phí vật tư được hệ sinh thái Shofu tối ưu như thế nào?",
+        "a": "Tack-cure 1–2 giây chuyển xi măng sang dạng gel dẻo, dùng thám châm bóc sạch nguyên khối trong 2 giây (One-Sweep) không gây chảy máu nướu. Tuýp BeautiLink SA Handmix 15.6g (9ml) triệt tiêu lãng phí vòi trộn, thực hiện được 120 ca với chi phí chỉ ~16.600đ/ca."
       }
     ],
     "ctaText": "Bác sĩ còn câu hỏi? Nhận tư vấn ngay",

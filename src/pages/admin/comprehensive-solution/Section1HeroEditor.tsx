@@ -185,10 +185,10 @@ export const Section1HeroEditor: React.FC<Section1HeroEditorProps> = ({
             <button
               type="button"
               onClick={() => applyFormat('red', setHeroHeadline, 'hero-headline-input')}
-              title="Tô màu đỏ Shofu (#8C2828)"
+              title="Tô màu đỏ (#8C2828)"
               className="px-2 py-0.5 rounded bg-red-50 hover:bg-red-100 text-[#8C2828] font-bold border border-red-200 text-xs"
             >
-              Đỏ Shofu
+              Đỏ
             </button>
             <button
               type="button"
@@ -196,7 +196,7 @@ export const Section1HeroEditor: React.FC<Section1HeroEditorProps> = ({
               title="Tô màu xanh Shofu (#00ADEF)"
               className="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-[#00ADEF] font-bold border border-sky-200 text-xs"
             >
-              Xanh
+              Xanh Shofu
             </button>
             <button
               type="button"
@@ -238,18 +238,18 @@ export const Section1HeroEditor: React.FC<Section1HeroEditorProps> = ({
             <button
               type="button"
               onClick={() => applyFormat('red', setHeroSubheadline, 'hero-subheadline-input')}
-              title="Tô màu đỏ Shofu (#8C2828)"
+              title="Tô màu đỏ (#8C2828)"
               className="px-2 py-0.5 rounded bg-red-50 hover:bg-red-100 text-[#8C2828] font-bold border border-red-200 text-xs"
             >
-              Đỏ Shofu
+              Đỏ
             </button>
             <button
               type="button"
               onClick={() => applyFormat('cyan', setHeroSubheadline, 'hero-subheadline-input')}
-              title="Tô màu xanh (#00ADEF)"
+              title="Tô màu xanh Shofu (#00ADEF)"
               className="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-[#00ADEF] font-bold border border-sky-200 text-xs"
             >
-              Xanh
+              Xanh Shofu
             </button>
             <button
               type="button"

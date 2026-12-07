@@ -284,14 +284,14 @@ export const Section4EcosystemEditor: React.FC<Section4EcosystemEditorProps> = (
                 onClick={() => applyFormat('red', setProdHeadline, 'section4-headline')}
                 className="px-2 py-0.5 bg-red-50 hover:bg-red-100 text-[#8C2828] font-bold rounded border border-red-200 text-[11px]"
               >
-                Đỏ Shofu
+                Đỏ
               </button>
               <button
                 type="button"
                 onClick={() => applyFormat('cyan', setProdHeadline, 'section4-headline')}
                 className="px-2 py-0.5 bg-blue-50 hover:bg-blue-100 text-[#00ADEF] font-bold rounded border border-blue-200 text-[11px]"
               >
-                Xanh
+                Xanh Shofu
               </button>
               <button
                 type="button"
@@ -332,14 +332,14 @@ export const Section4EcosystemEditor: React.FC<Section4EcosystemEditorProps> = (
                 onClick={() => applyFormat('red', setProdIntro, 'section4-intro')}
                 className="px-2 py-0.5 bg-red-50 hover:bg-red-100 text-[#8C2828] font-bold rounded border border-red-200 text-[11px]"
               >
-                Đỏ Shofu
+                Đỏ
               </button>
               <button
                 type="button"
                 onClick={() => applyFormat('cyan', setProdIntro, 'section4-intro')}
                 className="px-2 py-0.5 bg-blue-50 hover:bg-blue-100 text-[#00ADEF] font-bold rounded border border-blue-200 text-[11px]"
               >
-                Xanh
+                Xanh Shofu
               </button>
               <button
                 type="button"
@@ -551,14 +551,14 @@ export const Section4EcosystemEditor: React.FC<Section4EcosystemEditorProps> = (
                           onClick={() => formatProductText(prod.id, 'name', 'red')}
                           className="px-1.5 py-0.2 bg-red-50 text-[#8C2828] rounded border border-red-200 font-bold"
                         >
-                          Đỏ Shofu
+                          Đỏ
                         </button>
                         <button
                           type="button"
                           onClick={() => formatProductText(prod.id, 'name', 'cyan')}
                           className="px-1.5 py-0.2 bg-blue-50 text-[#00ADEF] rounded border border-blue-200 font-bold"
                         >
-                          Xanh
+                          Xanh Shofu
                         </button>
                       </div>
                     </div>

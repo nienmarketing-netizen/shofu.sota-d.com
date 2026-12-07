@@ -365,80 +365,6 @@ export const Section5EvidenceEditor: React.FC<Section5EvidenceEditorProps> = ({
         </div>
       </div>
 
-      {/* 2. 4 Chỉ số lâm sàng / Kết quả then chốt (Key Metrics) */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-          <div>
-            <h3 className="font-heading font-extrabold text-lg text-slate-900 flex items-center gap-2">
-              <Award className="w-5 h-5 text-emerald-600" />
-              4 Chỉ số lâm sàng / Kết quả then chốt
-            </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Tỷ lệ lưu giữ 13 năm, Ngừa sâu răng thứ phát 0%, Độ bóng thẩm mỹ, Độ bền nén chịu lực
-            </p>
-          </div>
-          <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-slate-100 text-slate-700">
-            {currentStats.length} Chỉ số
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {currentStats.map((stat, idx) => (
-            <div key={stat.id || idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800">
-                  Chỉ số #{idx + 1}
-                </span>
-                <input
-                  type="text"
-                  value={stat.badge || ''}
-                  placeholder="Nhãn tiếng Anh (Badge)..."
-                  onChange={(e) => handleUpdateStat(stat.id, 'badge', e.target.value)}
-                  className="text-right text-xs font-mono px-2 py-1 bg-white border border-slate-200 rounded-lg text-slate-600 focus:outline-none focus:border-emerald-500"
-                />
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                <div className="col-span-1">
-                  <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">
-                    Giá trị / Con số
-                  </label>
-                  <input
-                    type="text"
-                    value={stat.value}
-                    onChange={(e) => handleUpdateStat(stat.id, 'value', e.target.value)}
-                    className="w-full font-heading font-extrabold text-lg text-emerald-700 bg-white border border-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-emerald-600"
-                  />
-                </div>
-                <div className="col-span-2">
-                  <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">
-                    Tên chỉ số lâm sàng
-                  </label>
-                  <input
-                    type="text"
-                    value={stat.label}
-                    onChange={(e) => handleUpdateStat(stat.id, 'label', e.target.value)}
-                    className="w-full text-xs font-bold text-slate-800 bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">
-                  Mô tả bảo chứng nghiên cứu
-                </label>
-                <textarea
-                  rows={2}
-                  value={stat.description}
-                  onChange={(e) => handleUpdateStat(stat.id, 'description', e.target.value)}
-                  className="w-full text-xs text-slate-600 bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* 3. 6 Trụ cột dữ liệu y văn & nghiên cứu lâm sàng (Scientific Pillars) */}
       <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
@@ -494,9 +420,7 @@ export const Section5EvidenceEditor: React.FC<Section5EvidenceEditorProps> = ({
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        if (confirm('Bác sĩ có chắc chắn muốn xóa luận điểm này?')) {
-                          handleDeletePillar(pillar.id);
-                        }
+                        handleDeletePillar(pillar.id);
                       }}
                       className="p-2 text-slate-400 hover:text-red-600 rounded-lg hover:bg-red-50 transition-colors"
                       title="Xóa luận điểm"
@@ -615,7 +539,7 @@ export const Section5EvidenceEditor: React.FC<Section5EvidenceEditorProps> = ({
             <button
               type="button"
               onClick={handleAddTestimonialRow1}
-              className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-xs font-bold text-blue-600 hover:text-blue-700 border border-blue-200 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Thêm chuyên gia</span>
@@ -624,16 +548,26 @@ export const Section5EvidenceEditor: React.FC<Section5EvidenceEditorProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {testimonialsRow1.map((item, idx) => (
-              <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 relative group">
-                <button
-                  type="button"
-                  onClick={() => handleDeleteTestimonialRow1(idx)}
-                  className="absolute top-3 right-3 p-1.5 text-slate-400 hover:text-red-600 rounded-lg hover:bg-red-50 transition-colors"
-                  title="Xóa đánh giá"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-                <div className="pr-8">
+              <div key={`row1-edit-${idx}`} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 relative">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200/80">
+                  <span className="text-xs font-mono font-bold text-blue-700">
+                    Chuyên gia Hàng 1 - #{idx + 1}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleDeleteTestimonialRow1(idx);
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition-colors cursor-pointer"
+                    title="Xóa đánh giá này"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Xóa</span>
+                  </button>
+                </div>
+                <div>
                   <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">
                     Lời nhận xét / Trích dẫn
                   </label>
@@ -682,7 +616,7 @@ export const Section5EvidenceEditor: React.FC<Section5EvidenceEditorProps> = ({
             <button
               type="button"
               onClick={handleAddTestimonialRow2}
-              className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-xs font-bold text-blue-600 hover:text-blue-700 border border-blue-200 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Thêm chuyên gia</span>
@@ -691,16 +625,26 @@ export const Section5EvidenceEditor: React.FC<Section5EvidenceEditorProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {testimonialsRow2.map((item, idx) => (
-              <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 relative group">
-                <button
-                  type="button"
-                  onClick={() => handleDeleteTestimonialRow2(idx)}
-                  className="absolute top-3 right-3 p-1.5 text-slate-400 hover:text-red-600 rounded-lg hover:bg-red-50 transition-colors"
-                  title="Xóa đánh giá"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-                <div className="pr-8">
+              <div key={`row2-edit-${idx}`} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 relative">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200/80">
+                  <span className="text-xs font-mono font-bold text-blue-700">
+                    Chuyên gia Hàng 2 - #{idx + 1}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleDeleteTestimonialRow2(idx);
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition-colors cursor-pointer"
+                    title="Xóa đánh giá này"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Xóa</span>
+                  </button>
+                </div>
+                <div>
                   <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">
                     Lời nhận xét / Trích dẫn
                   </label>
@@ -782,49 +726,93 @@ export const Section5EvidenceEditor: React.FC<Section5EvidenceEditorProps> = ({
             />
           </div>
 
-          {/* 4 Stats Cards Live Preview */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
-            {currentStats.map((stat, idx) => (
-              <div 
-                key={stat.id || idx}
-                className="bg-slate-800/80 backdrop-blur-sm border border-slate-700/80 rounded-2xl p-4 sm:p-5 text-center hover:border-emerald-500/50 transition-all group"
-              >
-                {stat.badge && (
-                  <span className="inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-700/60 text-slate-300 mb-2">
-                    {stat.badge}
-                  </span>
-                )}
-                <div className="font-heading font-black text-2xl sm:text-3xl text-emerald-400 group-hover:scale-105 transition-transform duration-300 mb-1">
-                  {stat.value}
-                </div>
-                <div className="font-heading font-bold text-xs sm:text-sm text-white mb-2">
-                  {stat.label}
-                </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-3">
-                  {stat.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
           {/* Pillars List Live Preview */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
-            {scientificPillars.slice(0, 4).map((pillar) => (
+            {scientificPillars.map((pillar) => (
               <div key={pillar.id} className="bg-slate-800/70 border border-slate-700/70 rounded-2xl p-5 space-y-3">
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">{pillar.icon}</span>
-                  <h4 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
-                    {pillar.title}
-                  </h4>
+                  <h4 
+                    className="font-heading font-bold text-sm sm:text-base text-white leading-snug"
+                    dangerouslySetInnerHTML={{ __html: pillar.title }}
+                  />
                 </div>
                 <ul className="space-y-1.5 text-xs text-slate-300 pl-4 list-disc marker:text-cyan-400">
                   {pillar.points.map((pt, pIdx) => (
-                    <li key={pIdx} className="leading-relaxed">{pt}</li>
+                    <li key={pIdx} className="leading-relaxed" dangerouslySetInnerHTML={{ __html: pt }} />
                   ))}
                 </ul>
               </div>
             ))}
           </div>
+
+          {/* Testimonials Live Preview */}
+          {(testimonialsRow1.length > 0 || testimonialsRow2.length > 0) && (
+            <div className="space-y-6 pt-6 border-t border-slate-800 relative z-10">
+              <div className="text-center">
+                <h3 
+                  className="font-heading font-bold text-lg sm:text-2xl text-white"
+                  dangerouslySetInnerHTML={{ __html: testimonialsHeadline || 'Đánh giá từ chuyên gia lâm sàng quốc tế & trong nước' }}
+                />
+              </div>
+
+              {testimonialsRow1.length > 0 && (
+                <div className="space-y-2">
+                  <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                    Dải băng chuyền 1 ({testimonialsRow1.length} chuyên gia)
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {testimonialsRow1.map((item, idx) => (
+                      <div 
+                        key={`preview-r1-${idx}`}
+                        className="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-5 flex flex-col justify-between hover:bg-slate-800 transition-colors"
+                      >
+                        <div>
+                          <Quote className="w-6 h-6 text-slate-500 mb-3 opacity-50" />
+                          <p 
+                            className="font-body text-slate-300 text-xs sm:text-sm leading-relaxed italic mb-4"
+                            dangerouslySetInnerHTML={{ __html: item.quote ? (item.quote.startsWith('"') ? item.quote : `"${item.quote}"`) : '' }}
+                          />
+                        </div>
+                        <div className="pt-3 border-t border-slate-700/50">
+                          <p className="font-bold text-white text-xs sm:text-sm" dangerouslySetInnerHTML={{ __html: item.name || '' }} />
+                          <p className="text-slate-400 text-[11px] mt-0.5" dangerouslySetInnerHTML={{ __html: item.title || '' }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {testimonialsRow2.length > 0 && (
+                <div className="space-y-2">
+                  <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                    Dải băng chuyền 2 ({testimonialsRow2.length} chuyên gia)
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {testimonialsRow2.map((item, idx) => (
+                      <div 
+                        key={`preview-r2-${idx}`}
+                        className="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-5 flex flex-col justify-between hover:bg-slate-800 transition-colors"
+                      >
+                        <div>
+                          <Quote className="w-6 h-6 text-slate-500 mb-3 opacity-50" />
+                          <p 
+                            className="font-body text-slate-300 text-xs sm:text-sm leading-relaxed italic mb-4"
+                            dangerouslySetInnerHTML={{ __html: item.quote ? (item.quote.startsWith('"') ? item.quote : `"${item.quote}"`) : '' }}
+                          />
+                        </div>
+                        <div className="pt-3 border-t border-slate-700/50">
+                          <p className="font-bold text-white text-xs sm:text-sm" dangerouslySetInnerHTML={{ __html: item.name || '' }} />
+                          <p className="text-slate-400 text-[11px] mt-0.5" dangerouslySetInnerHTML={{ __html: item.title || '' }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Live CTA button */}
           <div className="text-center relative z-10 pt-2">

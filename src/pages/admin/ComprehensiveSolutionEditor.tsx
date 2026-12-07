@@ -169,6 +169,7 @@ export default function ComprehensiveSolutionEditor() {
   const [offerGiftBox, setOfferGiftBox] = useState(() => initialData.offer.giftBox);
   const [offerOriginalPrice, setOfferOriginalPrice] = useState<string>(() => initialData.offer.originalPrice || '13.735.000đ');
   const [offerSalePrice, setOfferSalePrice] = useState<string>(() => initialData.offer.salePrice || '5.450.000đ');
+  const [commitmentsTitle, setCommitmentsTitle] = useState<string>(() => initialData.offer.commitmentsTitle || 'Cam kết lâm sàng bảo vệ quyền lợi phòng khám');
   const [commitments, setCommitments] = useState<CommitmentItem[]>(() => initialData.offer.commitments || []);
   const [offerCtaText, setOfferCtaText] = useState<string>(() => initialData.offer.ctaText || 'Đăng ký giữ chỗ Ưu đãi ngay');
   const [offerFormTitle, setOfferFormTitle] = useState<string>(() => initialData.offer.ctaFormTitle || '');
@@ -281,6 +282,7 @@ export default function ComprehensiveSolutionEditor() {
         giftBox: offerGiftBox,
         originalPrice: offerOriginalPrice,
         salePrice: offerSalePrice,
+        commitmentsTitle,
         commitments,
         ctaText: offerCtaText,
         ctaFormTitle: offerFormTitle,
@@ -394,6 +396,7 @@ export default function ComprehensiveSolutionEditor() {
       if (data.offer.giftBox) setOfferGiftBox(data.offer.giftBox);
       if (data.offer.originalPrice) setOfferOriginalPrice(data.offer.originalPrice);
       if (data.offer.salePrice) setOfferSalePrice(data.offer.salePrice);
+      if (data.offer.commitmentsTitle !== undefined) setCommitmentsTitle(data.offer.commitmentsTitle);
       if (data.offer.commitments) setCommitments(data.offer.commitments);
       if (data.offer.ctaText) setOfferCtaText(data.offer.ctaText);
       if (data.offer.ctaFormTitle) setOfferFormTitle(data.offer.ctaFormTitle);
@@ -1071,6 +1074,8 @@ export default function ComprehensiveSolutionEditor() {
               setOfferCoreBox={setOfferCoreBox}
               offerGiftBox={offerGiftBox}
               setOfferGiftBox={setOfferGiftBox}
+              commitmentsTitle={commitmentsTitle}
+              setCommitmentsTitle={setCommitmentsTitle}
               commitments={commitments}
               setCommitments={setCommitments}
               offerCtaText={offerCtaText}

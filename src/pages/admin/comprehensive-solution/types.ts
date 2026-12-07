@@ -170,6 +170,7 @@ export interface ComprehensiveSolutionData {
     };
     originalPrice: string;
     salePrice: string;
+    commitmentsTitle?: string;
     commitments: CommitmentItem[];
     ctaText: string;
     ctaFormTitle?: string;
